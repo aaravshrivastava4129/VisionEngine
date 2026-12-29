@@ -12,7 +12,7 @@ The project is currently in its early stages.
 
 ---
 
-## VECD
+# VECD
 
 ![Version](https://img.shields.io/badge/Version-v0.1-blue)
 
@@ -26,7 +26,7 @@ For demo click <a href="https://youtu.be/Nh6ICg9EtRY">here</a>.
 
 ---
 
-## How to run
+# How to run
 
 Clone the repository.
 
@@ -53,7 +53,7 @@ Press `Q` to close the video window.
 
 ---
 
-## Future plans
+# Future plans
 
 - Improve corner detection speed
 - Feature tracking across frames
@@ -63,7 +63,7 @@ Press `Q` to close the video window.
 
 ---
 
-## Current state
+# Current state
 
 VisionEngine is still under development. Currently, only the corner detection part has been implemented.
 
