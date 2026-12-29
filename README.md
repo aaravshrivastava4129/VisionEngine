@@ -10,6 +10,8 @@ The idea behind this project is to understand how computers can make sense of th
 
 The project is currently in its early stages.
 
+---
+
 ## VECD
 
 ![Version](https://img.shields.io/badge/Version-v0.1-blue)
@@ -20,9 +22,9 @@ It is based on the Harris corner detection algorithm and is implemented using Nu
 
 VECD also uses grid-based spatial suppression to avoid detecting too many corners close to each other.
 
-## Demo
+For demo click <a href="https://youtu.be/Nh6ICg9EtRY">here</a>.
 
-
+---
 
 ## How to run
 
@@ -49,6 +51,8 @@ You can change the video path and corner detection settings in `main.py`.
 
 Press `Q` to close the video window.
 
+---
+
 ## Future plans
 
 - Improve corner detection speed
@@ -56,6 +60,8 @@ Press `Q` to close the video window.
 - Motion estimation
 - Depth estimation
 - Spatial mapping
+
+---
 
 ## Current state
 
