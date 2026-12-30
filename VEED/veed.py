@@ -1,4 +1,5 @@
 import numpy as np
+from numba import njit
 
 class VEED:
 
@@ -20,7 +21,6 @@ class VEED:
 
 
     def calculate_harris_response(self, ix2, iy2, ixy):
-
         k = 0.04
     
         determinant = ix2 * iy2 - ixy**2
@@ -40,57 +40,51 @@ class VEED:
         
         return coordinates
 
-    def get_neighbours(self, x, y, edge_mask):
-
-        height, width = edge_mask.shape
-
-        offsets = [-1, 0, 1]
-        neighbours = []
-
-        for i in offsets:
-            for j in offsets:
-                if i == 0 and j == 0:
-                    continue
-                Nx = x + i
-                Ny = y + j
-
-                if 0 <= Nx < width and 0 <= Ny < height:
-                    if edge_mask[Ny, Nx]:
-                        neighbours.append((Nx, Ny))
-
-        return neighbours
-
-
     def dfs(self, edge_mask, min_edge_size=20):
-        points = np.argwhere(edge_mask)
-        visited = np.zeros_like(edge_mask, dtype=bool)
-        filtered_mask = np.zeros_like(edge_mask, dtype=bool)
-        
+        return optimized_dfs(edge_mask, min_edge_size)
 
-        for y, x in points:
-            
-            if visited[y, x]:
+
+@njit(cache=True)
+def optimized_dfs(edge_mask, min_edge_size):
+    height, width = edge_mask.shape
+
+    visited = np.zeros_like(edge_mask)
+    filtered_mask = np.zeros_like(edge_mask)
+
+    for y in range(height):
+        for x in range(width):
+
+            if not edge_mask[y, x] or visited[y, x]:
                 continue
-        
+
             stack = [(x, y)]
             component = []
 
             visited[y, x] = True
 
             while stack:
+
                 cx, cy = stack.pop()
                 component.append((cx, cy))
-                
-                neighbours = self.get_neighbours(cx, cy, edge_mask)
 
-                for Nx, Ny in neighbours:
-                    if not visited[Ny, Nx]:
-                        visited[Ny, Nx] = True
-                        stack.append((Nx, Ny))
+                for i in range(-1, 2):
+                    for j in range(-1, 2):
 
+                        if i == 0 and j == 0:
+                            continue
+
+                        nx = cx + i
+                        ny = cy + j
+
+                        if 0 <= nx < width and 0 <= ny < height:
+
+                            if edge_mask[ny, nx] and not visited[ny, nx]:
+
+                                visited[ny, nx] = True
+                                stack.append((nx, ny))
 
             if len(component) >= min_edge_size:
                 for cx, cy in component:
                     filtered_mask[cy, cx] = True
 
-        return filtered_mask
+    return filtered_mask

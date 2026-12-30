@@ -25,16 +25,9 @@ class VideoInput:
 
         edge_mask = self.veed.threshold_edges(response)
 
-        start = time.perf_counter()
-
         filtered_mask = self.veed.dfs(edge_mask, min_edge_size=50)
 
-        end = time.perf_counter()
-
-        print("DFS: ", end - start)
-
         coordinates = self.veed.extract_coordinates(filtered_mask)
-
 
         frame[coordinates[:, 1], coordinates[:, 0]] = (0, 255, 0)
 
@@ -55,7 +48,6 @@ class VideoInput:
             while True:
 
                 start_time = time.perf_counter()
-
                 success, frame = capture.read()
 
                 if not success:
