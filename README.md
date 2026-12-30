@@ -62,7 +62,6 @@ pip install numpy opencv-python numba
 To run VECD:
 
 ```bash
-cd VECD
 python VECD/main.py
 ```
 
