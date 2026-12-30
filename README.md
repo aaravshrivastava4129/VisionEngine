@@ -63,14 +63,13 @@ To run VECD:
 
 ```bash
 cd VECD
-python main.py
+python VECD/main.py
 ```
 
 To run VEED from the main project folder:
 
 ```bash
-cd VEED
-python main.py
+python VEED/main.py
 ```
 
 Make sure the video path in `main.py` points to your video file.
